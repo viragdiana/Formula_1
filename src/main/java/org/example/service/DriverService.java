@@ -4,7 +4,7 @@ import org.example.model.Driver;
 import org.example.repository.Repository;
 import org.example.model.DriverStatus;
 import java.util.List;
-
+import java.util.Comparator;
 public class DriverService {
     private final Repository<Driver> driverRepository;
 
@@ -24,6 +24,11 @@ public class DriverService {
                 .toList();
     }
     // TODO TASK 3: sort method here
-
+    public List<Driver> getSorted() {
+        return driverRepository.findAll().stream()
+                .sorted(Comparator.comparing(Driver::getSkillLevel, Comparator.reverseOrder())
+                        .thenComparing(Driver::getName))
+                .toList();
+    }
     // TODO TASK 6: ranking method here
 }

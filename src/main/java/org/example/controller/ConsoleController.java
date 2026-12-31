@@ -35,7 +35,7 @@ public class ConsoleController {
             switch (scanner.nextLine().trim()) {
                 case "1" -> showAll();
                 case "2" -> showFiltered();
-//                case "3" -> showSorted();
+                case "3" -> showSorted();
 //                case "4" -> saveSorted();
 //                case "5" -> showComputedPoints();
 //                case "6" -> showRanking();
@@ -79,6 +79,11 @@ public class ConsoleController {
     // TODO >>> STOP! COMMIT TASK 2 NOW <<<  git add . && git commit -m "Task 2: filter" && git push
 
     // TODO TASK 3: sort by two criteria
+
+    // Task 3
+    private void showSorted() {
+        driverService.getSorted().forEach(System.out::println);
+    }
     // TODO >>> STOP! COMMIT TASK 3 NOW <<<  git add . && git commit -m "Task 3: sort" && git push
 
     // TODO TASK 4: write the sorted list to a file
