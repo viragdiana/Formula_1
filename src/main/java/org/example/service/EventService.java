@@ -2,7 +2,11 @@ package org.example.service;
 
 import org.example.model.Event;
 import org.example.repository.Repository;
-
+import org.example.model.EventType;
+import java.util.Comparator;
+import java.util.EnumMap;
+import java.util.Map;
+import java.util.stream.Collectors;
 import java.util.List;
 
 public class EventService {
@@ -33,4 +37,14 @@ public class EventService {
         };
     }
     // TODO TASK 7: report method here
+    public List<String> createReport() {
+        Map<EventType, Long> counts = eventRepository.findAll().stream()
+                .collect(Collectors.groupingBy(Event::getTyp, Collectors.counting()));
+
+        return counts.entrySet().stream()
+                .sorted(Map.Entry.<EventType, Long>comparingByValue(Comparator.reverseOrder())
+                        .thenComparing(entry -> entry.getKey().name()))
+                .map(entry -> entry.getKey() + " -> " + entry.getValue())
+                .toList();
+    }
 }

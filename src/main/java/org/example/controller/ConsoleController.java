@@ -42,7 +42,7 @@ public class ConsoleController {
                 case "4" -> saveSorted();
                 case "5" -> showComputedPoints();
                 case "6" -> showRanking();
-//                case "7" -> saveReport();
+                case "7" -> saveReport();
                 case "0" -> running = false;
                 default -> System.out.println("Invalid option");
             }
@@ -129,5 +129,9 @@ public class ConsoleController {
     // TODO >>> STOP! COMMIT TASK 6 NOW <<<  git add . && git commit -m "Task 6: ranking" && git push
 
     // TODO TASK 7: write the report file
+    // Task 7
+    private void saveReport() {
+        fileWriter.write(REPORT_FILE, eventService.createReport());
+    }
     // TODO >>> STOP! COMMIT TASK 7 NOW <<<  git add . && git commit -m "Task 7: report" && git push
 }
