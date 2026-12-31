@@ -35,11 +35,11 @@ public class ConsoleController {
             switch (scanner.nextLine().trim()) {
                 case "1" -> showAll();
                 case "2" -> showFiltered();
-                case "3" -> showSorted();
-                case "4" -> saveSorted();
-                case "5" -> showComputedPoints();
-                case "6" -> showRanking();
-                case "7" -> saveReport();
+//                case "3" -> showSorted();
+//                case "4" -> saveSorted();
+//                case "5" -> showComputedPoints();
+//                case "6" -> showRanking();
+//                case "7" -> saveReport();
                 case "0" -> running = false;
                 default -> System.out.println("Invalid option");
             }
@@ -69,32 +69,27 @@ public class ConsoleController {
     // TODO >>> STOP! COMMIT TASK 1 NOW <<<  git add . && git commit -m "Task 1: read JSON and print data" && git push
 
     // TODO TASK 2: filter by keyboard input
+    // Task 2
     private void showFiltered() {
+        System.out.print("Input team: ");
+        String team = scanner.nextLine().trim();
+        driverService.filterActiveByTeam(team).forEach(System.out::println);
     }
+
     // TODO >>> STOP! COMMIT TASK 2 NOW <<<  git add . && git commit -m "Task 2: filter" && git push
 
     // TODO TASK 3: sort by two criteria
-    private void showSorted() {
-    }
     // TODO >>> STOP! COMMIT TASK 3 NOW <<<  git add . && git commit -m "Task 3: sort" && git push
 
     // TODO TASK 4: write the sorted list to a file
-    private void saveSorted() {
-    }
     // TODO >>> STOP! COMMIT TASK 4 NOW <<<  git add . && git commit -m "Task 4: save sorted list" && git push
 
     // TODO TASK 5: calculate basePoints, print the first 5
-    private void showComputedPoints() {
-    }
     // TODO >>> STOP! COMMIT TASK 5 NOW <<<  git add . && git commit -m "Task 5: compute basePoints" && git push
 
     // TODO TASK 6: top 5 ranking
-    private void showRanking() {
-    }
     // TODO >>> STOP! COMMIT TASK 6 NOW <<<  git add . && git commit -m "Task 6: ranking" && git push
 
     // TODO TASK 7: write the report file
-    private void saveReport() {
-    }
     // TODO >>> STOP! COMMIT TASK 7 NOW <<<  git add . && git commit -m "Task 7: report" && git push
 }
