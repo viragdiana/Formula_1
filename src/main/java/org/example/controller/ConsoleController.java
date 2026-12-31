@@ -5,7 +5,8 @@ import org.example.repository.Repository;
 import org.example.repository.TextFileWriter;
 import org.example.service.DriverService;
 import org.example.service.EventService;
-
+import org.example.model.Driver;
+import java.util.List;
 import java.util.Scanner;
 
 public class ConsoleController {
@@ -36,7 +37,7 @@ public class ConsoleController {
                 case "1" -> showAll();
                 case "2" -> showFiltered();
                 case "3" -> showSorted();
-//                case "4" -> saveSorted();
+                case "4" -> saveSorted();
 //                case "5" -> showComputedPoints();
 //                case "6" -> showRanking();
 //                case "7" -> saveReport();
@@ -87,6 +88,14 @@ public class ConsoleController {
     // TODO >>> STOP! COMMIT TASK 3 NOW <<<  git add . && git commit -m "Task 3: sort" && git push
 
     // TODO TASK 4: write the sorted list to a file
+
+    // Task 4
+    private void saveSorted() {
+        List<String> lines = driverService.getSorted().stream()
+                .map(Driver::toString)
+                .toList();
+        fileWriter.write(SORTED_FILE, lines);
+    }
     // TODO >>> STOP! COMMIT TASK 4 NOW <<<  git add . && git commit -m "Task 4: save sorted list" && git push
 
     // TODO TASK 5: calculate basePoints, print the first 5
