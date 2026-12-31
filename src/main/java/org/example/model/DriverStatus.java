@@ -1,6 +1,6 @@
 package org.example.model;
 
-public enum EntityStatus {
+public enum DriverStatus {
     ACTIVE,
-    INACTIVE
+    DNF
 }

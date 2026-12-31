@@ -1,9 +1,9 @@
 package org.example.controller;
 
-import org.example.model.Extra;
+import org.example.model.Penalty;
 import org.example.repository.Repository;
 import org.example.repository.TextFileWriter;
-import org.example.service.EntityService;
+import org.example.service.DriverService;
 import org.example.service.EventService;
 
 import java.util.Scanner;
@@ -14,17 +14,17 @@ public class ConsoleController {
     private static final int FIRST_EVENTS = 5;
     private static final int TOP_COUNT = 5;
 
-    private final EntityService entityService;
+    private final DriverService driverService;
     private final EventService eventService;
-    private final Repository<Extra> extraRepository;
+    private final Repository<Penalty> penaltyRepository;
     private final TextFileWriter fileWriter;
     private final Scanner scanner = new Scanner(System.in);
 
-    public ConsoleController(EntityService entityService, EventService eventService,
-                             Repository<Extra> extraRepository, TextFileWriter fileWriter) {
-        this.entityService = entityService;
+    public ConsoleController(DriverService driverService, EventService eventService,
+                             Repository<Penalty> penaltyRepository, TextFileWriter fileWriter) {
+        this.driverService = driverService;
         this.eventService = eventService;
-        this.extraRepository = extraRepository;
+        this.penaltyRepository = penaltyRepository;
         this.fileWriter = fileWriter;
     }
 
@@ -47,23 +47,24 @@ public class ConsoleController {
     }
 
     private void printMenu() {
+        System.out.println();
         System.out.println("1. Show all entities");
-        System.out.println("2. Filter by category");
+        System.out.println("2. Filter by team");
         System.out.println("3. Show sorted entities");
         System.out.println("4. Save sorted list to file");
-        System.out.println("5. Show computed points");
+        System.out.println("5. Show computed basePoints");
         System.out.println("6. Show ranking");
         System.out.println("7. Save report");
         System.out.println("0. Exit");
         System.out.print("Option: ");
     }
 
-    // TODO TASK 1: change the texts and Entity.toString(), then compare the output with the PDF
+    // TODO TASK 1: change the texts and Driver.toString(), then compare the output with the PDF
     private void showAll() {
-        System.out.println("Entities loaded: " + entityService.getAll().size());
+        System.out.println("Drivers loaded: " + driverService.getAll().size());
         System.out.println("Events loaded: " + eventService.getAll().size());
-        System.out.println("Extras loaded: " + extraRepository.findAll().size());
-        entityService.getAll().forEach(System.out::println);
+        System.out.println("Penalties loaded: " + penaltyRepository.findAll().size());
+        driverService.getAll().forEach(System.out::println);
     }
     // TODO >>> STOP! COMMIT TASK 1 NOW <<<  git add . && git commit -m "Task 1: read JSON and print data" && git push
 
@@ -82,10 +83,10 @@ public class ConsoleController {
     }
     // TODO >>> STOP! COMMIT TASK 4 NOW <<<  git add . && git commit -m "Task 4: save sorted list" && git push
 
-    // TODO TASK 5: calculate points, print the first 5
+    // TODO TASK 5: calculate basePoints, print the first 5
     private void showComputedPoints() {
     }
-    // TODO >>> STOP! COMMIT TASK 5 NOW <<<  git add . && git commit -m "Task 5: compute points" && git push
+    // TODO >>> STOP! COMMIT TASK 5 NOW <<<  git add . && git commit -m "Task 5: compute basePoints" && git push
 
     // TODO TASK 6: top 5 ranking
     private void showRanking() {

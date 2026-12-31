@@ -2,10 +2,10 @@ package org.example.model;
 
 public class Event {
     private int id;
-    private int entityId;
-    private EventType type;
-    private int points;
-    private int day;
+    private int fahrerId;
+    private EventType typ;
+    private int basePoints;
+    private int lap;
 
     protected Event() {
     }
@@ -14,19 +14,19 @@ public class Event {
         return id;
     }
 
-    public int getEntityId() {
-        return entityId;
+    public int getFahrerId() {
+        return fahrerId;
     }
 
-    public EventType getType() {
-        return type;
+    public EventType getTyp() {
+        return typ;
     }
 
-    public int getPoints() {
-        return points;
+    public int getBasePoints() {
+        return basePoints;
     }
 
-    public int getDay() {
-        return day;
+    public int getLap() {
+        return lap;
     }
 }

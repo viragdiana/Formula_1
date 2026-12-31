@@ -10,8 +10,8 @@ import java.util.List;
 public class JsonRepository<T> implements Repository<T> {
     private final List<T> data;
 
-    public JsonRepository(String fileName, Class<T> type) {
-        this.data = load(fileName, type);
+    public JsonRepository(String fileName, Class<T> typ) {
+        this.data = load(fileName, typ);
     }
 
     @Override
@@ -19,14 +19,14 @@ public class JsonRepository<T> implements Repository<T> {
         return data;
     }
 
-    private List<T> load(String fileName, Class<T> type) {
+    private List<T> load(String fileName, Class<T> typ) {
         ObjectMapper mapper = new ObjectMapper();
         try (InputStream input = getClass().getClassLoader().getResourceAsStream(fileName)) {
             if (input == null) {
                 throw new IllegalArgumentException("File not found in resources: " + fileName);
             }
             return List.copyOf(mapper.readValue(input,
-                    mapper.getTypeFactory().constructCollectionType(List.class, type)));
+                    mapper.getTypeFactory().constructCollectionType(List.class, typ)));
         } catch (IOException e) {
             throw new UncheckedIOException("Cannot read " + fileName, e);
         }
