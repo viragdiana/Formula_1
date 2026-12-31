@@ -8,7 +8,7 @@ import org.example.service.EventService;
 import org.example.model.Driver;
 import java.util.List;
 import java.util.Scanner;
-
+import org.example.model.Event;
 public class ConsoleController {
     private static final String SORTED_FILE = "entities_sorted.txt";
     private static final String REPORT_FILE = "report.txt";
@@ -38,7 +38,7 @@ public class ConsoleController {
                 case "2" -> showFiltered();
                 case "3" -> showSorted();
                 case "4" -> saveSorted();
-//                case "5" -> showComputedPoints();
+                case "5" -> showComputedPoints();
 //                case "6" -> showRanking();
 //                case "7" -> saveReport();
                 case "0" -> running = false;
@@ -99,6 +99,14 @@ public class ConsoleController {
     // TODO >>> STOP! COMMIT TASK 4 NOW <<<  git add . && git commit -m "Task 4: save sorted list" && git push
 
     // TODO TASK 5: calculate basePoints, print the first 5
+
+    // Task 5
+    private void showComputedPoints() {
+        for (Event event : eventService.getFirst(FIRST_EVENTS)) {
+            System.out.printf("Event %d -> raw=%d -> computed=%d%n",
+                    event.getId(), event.getBasePoints(), eventService.computePoints(event));
+        }
+    }
     // TODO >>> STOP! COMMIT TASK 5 NOW <<<  git add . && git commit -m "Task 5: compute basePoints" && git push
 
     // TODO TASK 6: top 5 ranking
