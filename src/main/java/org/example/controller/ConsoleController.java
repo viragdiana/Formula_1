@@ -9,6 +9,8 @@ import org.example.model.Driver;
 import java.util.List;
 import java.util.Scanner;
 import org.example.model.Event;
+import java.util.Map;
+
 public class ConsoleController {
     private static final String SORTED_FILE = "entities_sorted.txt";
     private static final String REPORT_FILE = "report.txt";
@@ -39,7 +41,7 @@ public class ConsoleController {
                 case "3" -> showSorted();
                 case "4" -> saveSorted();
                 case "5" -> showComputedPoints();
-//                case "6" -> showRanking();
+                case "6" -> showRanking();
 //                case "7" -> saveReport();
                 case "0" -> running = false;
                 default -> System.out.println("Invalid option");
@@ -110,6 +112,20 @@ public class ConsoleController {
     // TODO >>> STOP! COMMIT TASK 5 NOW <<<  git add . && git commit -m "Task 5: compute basePoints" && git push
 
     // TODO TASK 6: top 5 ranking
+    // Task 6
+    private void showRanking() {
+        List<Map.Entry<Driver, Integer>> top =
+                driverService.getTop(TOP_COUNT, eventService, penaltyRepository.findAll());
+        System.out.println("Top " + TOP_COUNT + " Drivers:");
+        for (int i = 0; i < top.size(); i++) {
+            Driver driver = top.get(i).getKey();
+            System.out.printf("%d. %s (%s) -> %d%n",
+                    i + 1, driver.getName(), driver.getTeam(), top.get(i).getValue());
+        }
+        if (!top.isEmpty()) {
+            System.out.println("Winning team: " + top.get(0).getKey().getTeam());
+        }
+    }
     // TODO >>> STOP! COMMIT TASK 6 NOW <<<  git add . && git commit -m "Task 6: ranking" && git push
 
     // TODO TASK 7: write the report file
